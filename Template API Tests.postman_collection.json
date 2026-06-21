@@ -1,0 +1,55 @@
+{
+  "info": {
+    "_postman_id": "17419ef1-642f-4a2d-b031-c7ed03ce66ab",
+    "name": "Template API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55528496",
+    "_collection_link": "https://go.postman.co/collection/55528496-17419ef1-642f-4a2d-b031-c7ed03ce66ab?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Templates",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Response returns data\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.exist;",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5050/api/templates",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5050",
+          "path": [
+            "api",
+            "templates"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
